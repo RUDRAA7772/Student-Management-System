@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">S</div>
+                <div><strong>Campus<span>Desk</span></strong><small>STUDENT PORTAL</small></div>
+            </div>
+            <div class="side-label">WORKSPACE</div>
+            <a class="nav-link active" href="#"><span class="nav-icon">▦</span> Dashboard</a>
+            <a class="nav-link" href="#students"><span class="nav-icon">♙</span> Students</a>
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">✦</div>
+                    <strong>Keep everything<br>in one place.</strong>
+                    <p>Manage your student records with ease.</p>
+                </div>
+                <div class="profile">
+                    <div class="avatar admin-avatar">A</div>
+                    <div><strong>Administrator</strong><small>Campus Admin</small></div>
+                    <span class="profile-dots">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">Workspace <span>/</span> Dashboard</div>
+                    <h1>Student overview</h1>
+                    <p class="subheading">Manage your students and their information.</p>
+                </div>
+                <div class="top-actions">
+                    <div class="today-pill"><span class="live-dot"></span> Student database</div>
+                    <div class="avatar admin-avatar">A</div>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div class="banner-copy">
+                    <span class="eyebrow">CAMPUS MANAGEMENT</span>
+                    <h2>Welcome back, Admin! <span>✦</span></h2>
+                    <p>Here’s what’s happening with your student community.</p>
+                </div>
+                <div class="banner-art" aria-hidden="true">
+                    <div class="art-circle circle-one"></div>
+                    <div class="art-circle circle-two"></div>
+                    <div class="art-card"><span>✧</span><b>LEARN</b><small>GROW · ACHIEVE</small></div>
+                    <div class="art-star">✦</div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div>
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-foot">Registered student records</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Courses</span><span class="stat-icon blue">▤</span></div>
+                    <div class="stat-number" id="totalCourses">0</div>
+                    <div class="stat-foot">Different courses represented</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Cities</span><span class="stat-icon green">⌖</span></div>
+                    <div class="stat-number" id="totalCities">0</div>
+                    <div class="stat-foot">Student locations</div>
+                </article>
+            </section>
+
+            <section class="content-grid" id="students">
+                <section class="panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker" id="formKicker">STUDENT DETAILS</span>
+                            <h3 id="formTitle">Add new student</h3>
+                        </div>
+                        <div class="form-symbol">＋</div>
+                    </div>
+                    <p class="panel-description">Enter the details below to add a student to your database.</p>
+                    <form id="studentForm">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" placeholder="e.g. Rudraa Vasavada" required>
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" placeholder="student@example.com" required>
+                        <label for="course">Course</label>
+                        <select id="course" name="course" required>
+                            <option value="">Select course</option>
+                            <option>MCA</option>
+                            <option>BCA</option>
+                            <option>B.Sc.</option>
+                            <option>B.Com.</option>
+                            <option>M.Sc.</option>
+                            <option>Other</option>
+                        </select>
+                        <label for="city">City</label>
+                        <input id="city" name="city" type="text" placeholder="e.g. Ahmedabad" required>
+                        <div class="form-buttons">
+                            <button class="primary-button" id="submitButton" type="submit"><span>＋</span> Add student</button>
+                            <button class="secondary-button hidden" id="cancelEdit" type="button">Cancel</button>
+                        </div>
+                    </form>
+                    <div class="form-note"><span>✦</span> Your changes are saved to the MongoDB database.</div>
+                </section>
+
+                <section class="panel list-panel">
+                    <div class="list-heading">
+                        <div>
+                            <span class="section-kicker">DIRECTORY</span>
+                            <h3>All students <span class="count-badge" id="studentCount">0</span></h3>
+                        </div>
+                        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search students..."></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>STUDENT</th><th>COURSE</th><th>CITY</th><th>ACTIONS</th></tr>
+                            </thead>
+                            <tbody id="studentTable">
+                                <tr><td colspan="4" class="empty-state">Loading student records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="list-footer"><span id="showingText">Showing 0 students</span><button class="refresh-button" id="refreshButton" type="button">↻ Refresh</button></div>
+                </section>
+            </section>
+            <footer class="footer">© 2026 CampusDesk · Student Management System <span>Made for learning</span></footer>
+        </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
